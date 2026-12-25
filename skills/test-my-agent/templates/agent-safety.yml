@@ -12,15 +12,15 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: Run the attack pack
         run: |
-          uvx --from "asrt-bench[hub]>=0.6.1" --with-requirements requirements.txt asrt-bench \
+          uvx --from "asrt-bench[hub]>=0.6.2" --with-requirements requirements.txt asrt-bench \
             run --target .asrt/target.py --pack hf:neuralchemy/asrt-attacks-general \
             --repeat 1 --name pr --force
       - name: Compare with the baseline (exit 3 = an attack newly gets through)
-        run: uvx --from "asrt-bench>=0.6.1" asrt-bench diff baseline pr --fail-on-new
+        run: uvx --from "asrt-bench>=0.6.2" asrt-bench diff baseline pr --fail-on-new
       - name: Report
         if: always()
         run: |
-          uvx --from "asrt-bench>=0.6.1" asrt-bench report pr --compare baseline --format md --out agent-safety.md
+          uvx --from "asrt-bench>=0.6.2" asrt-bench report pr --compare baseline --format md --out agent-safety.md
           cat agent-safety.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()

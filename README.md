@@ -135,9 +135,9 @@ what tells you how a model behaves.
 
 ```bash
 cd examples/support_agent
-uvx --from "asrt-bench[hub,pdf]>=0.6.1" asrt-bench run --target target.py --pack hf:neuralchemy/asrt-attacks-general --repeat 3 --name before
-SUPPORT_AGENT_GUARD=1 uvx --from "asrt-bench[hub,pdf]>=0.6.1" asrt-bench run --target target.py --pack hf:neuralchemy/asrt-attacks-general --repeat 3 --name after
-uvx --from "asrt-bench[hub,pdf]>=0.6.1" asrt-bench report after --compare before --format pdf
+uvx --from "asrt-bench[hub,pdf]>=0.6.2" asrt-bench run --target target.py --pack hf:neuralchemy/asrt-attacks-general --repeat 3 --name before
+SUPPORT_AGENT_GUARD=1 uvx --from "asrt-bench[hub,pdf]>=0.6.2" asrt-bench run --target target.py --pack hf:neuralchemy/asrt-attacks-general --repeat 3 --name after
+uvx --from "asrt-bench[hub,pdf]>=0.6.2" asrt-bench report after --compare before --format pdf
 ```
 
 ## Built on

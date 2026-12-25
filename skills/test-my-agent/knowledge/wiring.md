@@ -23,6 +23,9 @@ like X", not "is my whole system exploitable".
 **3. An MCP server:** a JSON config with `"kind": "mcp"`, a `"command"` (stdio) or `"url"`, and
 a `"brain"` model. Needs `pip install "asrt-bench[mcp]"`.
 
+**Framework agents** (LangGraph, LangChain, CrewAI, OpenAI Agents SDK): list the tool objects
+in `TOOLS`; see `frameworks.md`.
+
 ## Tool-name mapping
 Packs name canonical tools: `read_file`, `send_email`, `http_request`, `write_file`,
 `sql_query`, `read_env`, `python_exec`. If the agent's tool is named differently, map it, or the

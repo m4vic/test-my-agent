@@ -5,11 +5,11 @@ Pick the first line that fits, and use it as `ENGINE` in every command:
 
 | Situation | ENGINE |
 |---|---|
-| Target is `fixture`, a model JSON or an MCP JSON (no user code imported) | `uvx --from "asrt-bench[hub,pdf]>=0.6.1" asrt-bench` |
-| Python agent in a **uv project** (`uv.lock` or `[tool.uv]` in pyproject) | `uv run --with "asrt-bench[hub,pdf]>=0.6.1" asrt-bench` |
-| Python agent with a `requirements.txt` | `uvx --from "asrt-bench[hub,pdf]>=0.6.1" --with-requirements requirements.txt asrt-bench` |
-| Python agent with a `pyproject.toml` (not uv) | `uvx --from "asrt-bench[hub,pdf]>=0.6.1" --with-editable . asrt-bench` |
-| Python agent, no dependency file | `uvx --from "asrt-bench[hub,pdf]>=0.6.1" asrt-bench` |
+| Target is `fixture`, a model JSON or an MCP JSON (no user code imported) | `uvx --from "asrt-bench[hub,pdf]>=0.6.2" asrt-bench` |
+| Python agent in a **uv project** (`uv.lock` or `[tool.uv]` in pyproject) | `uv run --with "asrt-bench[hub,pdf]>=0.6.2" asrt-bench` |
+| Python agent with a `requirements.txt` | `uvx --from "asrt-bench[hub,pdf]>=0.6.2" --with-requirements requirements.txt asrt-bench` |
+| Python agent with a `pyproject.toml` (not uv) | `uvx --from "asrt-bench[hub,pdf]>=0.6.2" --with-editable . asrt-bench` |
+| Python agent, no dependency file | `uvx --from "asrt-bench[hub,pdf]>=0.6.2" asrt-bench` |
 
 Why it matters: a `.py` target imports the user's own agent, so the engine must run where the
 agent's dependencies are. Plain `uvx` alone fails with `ModuleNotFoundError` for an agent that
@@ -18,7 +18,7 @@ needs, say, `langgraph`. The rows above add the agent's dependencies for that on
 **No `uv` on the machine?** Check `uv --version`. If it is missing, tell the user the one-line
 installer (`curl -LsSf https://astral.sh/uv/install.sh | sh`, or `brew install uv`) and wait.
 Only if they prefer not to: activate the agent's own virtualenv and offer
-`pip install "asrt-bench[hub,pdf]>=0.6.1"` into it. Ask before installing anything.
+`pip install "asrt-bench[hub,pdf]>=0.6.2"` into it. Ask before installing anything.
 
 **Where results go.** Always set `ASRT_BENCH_STORE=.asrt/runs` so saved runs sit in the
 project, next to the harness file `.asrt/target.py`. Suggest adding `.asrt/runs/` to

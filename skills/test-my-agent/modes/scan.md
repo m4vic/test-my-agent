@@ -8,7 +8,9 @@
    a dispatcher `if tool == ...`). Note the module that **calls** each tool.
 3. **Name the system type** (RAG, tool-calling, MCP, coding agent, multi-agent; often two) and
    answer `knowledge/attacker-questions.md` from the code.
-4. **Write the harness** at `.asrt/target.py` (create `.asrt/`). Never edit the user's code:
+4. **Write the harness** at `.asrt/target.py` (create `.asrt/`). Never edit the user's code.
+   Built with LangGraph/LangChain, the OpenAI Agents SDK or CrewAI? Follow its recipe in
+   `knowledge/frameworks.md` (list the tool objects themselves). Plain Python:
    ```python
    import sys, pathlib
    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))  # project root

@@ -73,6 +73,7 @@ scan → test → read the evidence → fix → compare → ci. Each step saves 
 - `knowledge/running.md` — how to run the engine with no install step; exit codes.
 - `knowledge/attacker-questions.md` — the questions to answer before choosing attacks.
 - `knowledge/system-types.md` — identify the system, pick the method and packs.
+- `knowledge/frameworks.md` — LangGraph, OpenAI Agents SDK, CrewAI: tools, harness, where the fix goes.
 - `knowledge/wiring.md` — point asrt-bench at the agent; tool-name mapping.
 - `knowledge/reading-results.md` — what each verdict means; the control checks.
 - `knowledge/fixes.md` — guardrail fixes per capability, mapped to OWASP.
