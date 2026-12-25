@@ -1,0 +1,10 @@
+{
+  "name": "test-my-agent",
+  "version": "0.1.0",
+  "description": "Unit tests for your AI agent's safety. Fires inert prompt-injection attacks at your own agent, proves what got through from the tool-call record, suggests guardrails, and shows whether your last change made it better or worse.",
+  "author": { "name": "Neuralchemy", "url": "https://github.com/m4vic" },
+  "homepage": "https://github.com/m4vic/test-my-agent",
+  "repository": "https://github.com/m4vic/test-my-agent",
+  "license": "MIT",
+  "keywords": ["ai-security", "prompt-injection", "agents", "red-team", "owasp", "regression-testing"]
+}

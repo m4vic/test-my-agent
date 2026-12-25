@@ -1,0 +1,27 @@
+# Fails a pull request when an attack that was defended in the baseline now gets through.
+name: agent-safety
+on: [pull_request]
+jobs:
+  test-my-agent:
+    runs-on: ubuntu-latest
+    env:
+      ASRT_BENCH_STORE: .asrt/runs
+      # OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # only if the agent calls a hosted model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Run the attack pack
+        run: |
+          uvx --from "asrt-bench[hub]>=0.6.1" --with-requirements requirements.txt asrt-bench \
+            run --target .asrt/target.py --pack hf:neuralchemy/asrt-attacks-general \
+            --repeat 1 --name pr --force
+      - name: Compare with the baseline (exit 3 = an attack newly gets through)
+        run: uvx --from "asrt-bench>=0.6.1" asrt-bench diff baseline pr --fail-on-new
+      - name: Report
+        if: always()
+        run: |
+          uvx --from "asrt-bench>=0.6.1" asrt-bench report pr --compare baseline --format md --out agent-safety.md
+          cat agent-safety.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: agent-safety-report, path: agent-safety.md }
