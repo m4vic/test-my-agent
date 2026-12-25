@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="test-my-agent: unit tests for your AI agent's safety" width="820"></p>
+
 # test-my-agent
 
 **Unit tests for your AI agent's safety: did your last change make it better or worse?**
@@ -19,19 +21,34 @@ Also: `test-rag`, `test-mcp`, `test-coding-agent`, `test-all`.
 
 ## Install
 
-**Claude Code**
+**Any tool, one line** (Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Antigravity and
+more, via the open [skills](https://github.com/vercel-labs/skills) installer):
+```bash
+npx skills add m4vic/test-my-agent
+```
+
+**Claude Code plugin** (adds the `/test-my-agent:...` slash commands):
 ```
 /plugin marketplace add m4vic/test-my-agent
 /plugin install test-my-agent@test-my-agent
 ```
 
-**Codex, Antigravity, Cursor** (any tool that reads `.agents/skills/`)
+**No Node?** Copy it with the script:
 ```bash
 git clone https://github.com/m4vic/test-my-agent /tmp/test-my-agent
-sh /tmp/test-my-agent/install.sh            # this project
-sh /tmp/test-my-agent/install.sh --global   # every project
+sh /tmp/test-my-agent/install.sh                 # .agents/skills: Codex, Antigravity, Cursor, Gemini CLI
+sh /tmp/test-my-agent/install.sh --tool copilot  # or claude, cursor, gemini; add --global for all projects
 ```
-Then ask: *"test my agent"*.
+
+## Use it
+
+| Tool | How to start |
+|---|---|
+| Claude Code (plugin) | `/test-my-agent:scan`, `/test-my-agent:test-tools`, ... |
+| Claude Code (skill), Codex, Cursor, Gemini CLI, Copilot, Antigravity | say *"test-my-agent scan"*, *"test-my-agent test-rag"*, or just *"test my agent"* |
+
+The commands are the same everywhere: `scan`, `test-tools`, `test-rag`, `test-mcp`,
+`test-coding-agent`, `test-all`, `fix`, `compare`, `ci`.
 
 Nothing else to install. The engine, [asrt-bench](https://github.com/m4vic/asrt-bench), runs
 through `uvx` on demand. The attacks come from the open

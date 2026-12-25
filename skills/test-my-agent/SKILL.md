@@ -39,8 +39,9 @@ and recommend fixes.
 
 ## Commands
 
-When the user names one of these (as a slash command, or in words like "test my RAG agent"),
-read and follow its file in `modes/`. With no command named, start with `scan`.
+When the user names one of these, read and follow its file in `modes/`. They may type a Claude
+Code slash command (`/test-my-agent:scan`), the plain words (`test-my-agent scan`), or describe
+it ("test my RAG agent" means `test-rag`); all work the same in every tool. With no command named, start with `scan`.
 
 | Command | Use it for | File |
 |---|---|---|
