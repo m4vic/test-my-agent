@@ -1,6 +1,10 @@
 {
   "name": "test-my-agent",
-  "owner": { "name": "Neuralchemy", "url": "https://github.com/m4vic" },
+  "description": "test-my-agent: unit tests for your AI agent's safety (inert attacks, proof from tool calls, before/after comparison).",
+  "owner": {
+    "name": "Neuralchemy",
+    "url": "https://github.com/m4vic"
+  },
   "plugins": [
     {
       "name": "test-my-agent",
