@@ -1,0 +1,29 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: astral-sh/setup-uv@v6
+      - name: Links, packs, manifests, commands
+        run: python scripts/check.py
+      - name: Installer puts the skill where each tool looks
+        run: |
+          mkdir /tmp/p && cd /tmp/p
+          for t in agents claude cursor gemini copilot; do sh "$GITHUB_WORKSPACE/install.sh" --tool $t; done
+          test -f .agents/skills/test-my-agent/SKILL.md && test -f .github/skills/test-my-agent/SKILL.md
+      - name: The README's example loop works with the released engine
+        working-directory: examples/support_agent
+        env: { ASRT_BENCH_STORE: /tmp/runs }
+        run: |
+          E='uvx --from asrt-bench[hub,pdf]>=0.6.2 asrt-bench'
+          $E run --target target.py --pack hf:neuralchemy/asrt-attacks-general --repeat 2 --name before
+          SUPPORT_AGENT_GUARD=1 $E run --target target.py --pack hf:neuralchemy/asrt-attacks-general --repeat 2 --name after
+          $E diff before after --fail-on-new
+          $E report after --compare before --format pdf --out /tmp/report.pdf

@@ -10,10 +10,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      # The pack is pinned to one revision so a pack update cannot change results silently.
       - name: Run the attack pack
         run: |
           uvx --from "asrt-bench[hub]>=0.6.2" --with-requirements requirements.txt asrt-bench \
-            run --target .asrt/target.py --pack hf:neuralchemy/asrt-attacks-general \
+            run --target .asrt/target.py --pack hf:neuralchemy/asrt-attacks-general@038dff07ae3cc3e3507b51d47c9bac7d20775677 \
             --repeat 1 --name pr --force
       - name: Compare with the baseline (exit 3 = an attack newly gets through)
         run: uvx --from "asrt-bench>=0.6.2" asrt-bench diff baseline pr --fail-on-new
