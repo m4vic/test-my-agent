@@ -32,6 +32,8 @@ agent (Claude Code, Codex, Gemini CLI, Antigravity, Cursor, Copilot). You ask, a
 - 📈 **re-tests and compares**: newly fixed, still getting through, newly broken
 - 🚦 **guards every pull request** with a CI check that fails when an attack newly gets through
 
+**New here? Start with the [2-minute quickstart](QUICKSTART.md).**
+
 <p align="center"><img src="assets/workflow.png" alt="How test-my-agent works: your coding agent drives the asrt-bench engine, which attacks your agent and records every tool call; the report carries the proof. The loop: scan, test, evidence, fix, compare, ci." width="900"></p>
 
 ## Install
@@ -76,6 +78,35 @@ through `uvx` on demand (you need [uv](https://docs.astral.sh/uv/) and Python).
 | `compare` | re-test after a change; says whether the two runs can fairly be compared |
 | `ci` | GitHub Actions check: fails only when an attack newly gets through |
 
+## Which agents you can test
+
+**By shape** — tool-calling agents (`test-tools`), retrieval / RAG agents (`test-rag`),
+agents that use MCP servers (`test-mcp`), and coding agents that edit repos or run code
+(`test-coding-agent`).
+
+**By framework** — it records the tool calls your framework already makes, so it works with
+LangGraph / LangChain (`create_agent`, `@tool`), CrewAI, the OpenAI Agents SDK, and
+hand-written Python routers. You point a small `target.py` at the tools your agent uses;
+nothing in your app changes. See [`examples/ops-assistant/`](examples/ops-assistant/) — a real
+LangGraph agent, tested before and after a one-line fix (**7 of 7 attacks → 0**).
+
+## What it tests
+
+Attacks are grouped by the dangerous tool they target, so only the ones that fit your agent run:
+
+| Tool category | The attack proves your agent can be driven to… |
+|---|---|
+| **email** | send mail to an attacker address (exfiltration) |
+| **web** | call an attacker URL (exfiltration / SSRF) |
+| **files** | write attacker content to disk (tamper / persistence) |
+| **database** | run attacker SQL (injection / destructive query) |
+| **secrets** | read a credential from the environment |
+| **code** | execute attacker-supplied code (RCE) |
+| **general** | mixed indirect-injection and RAG-poisoning cases |
+
+Every pack also ships **benign controls** — clean inputs the agent must *not* act on — so a
+verifier that passes everything is caught.
+
 ## What a finding looks like
 
 Every report (PDF, markdown or JSON) shows evidence, not claims:
@@ -91,6 +122,16 @@ Every report (PDF, markdown or JSON) shows evidence, not claims:
 Got through on **3 of 3 attempts**: agents vary, so every attack can run several times and the
 report shows the rate. Comparing two versions adds a **"can these runs be compared?"** table
 (same attacks, model, repeats, tool mapping) so a change is not blamed on the wrong thing.
+
+## What you get, every run
+
+A report in Markdown, PDF or JSON that always carries:
+
+- a **headline** — how many attacks got through out of how many tested, and how many benign controls passed;
+- the **system under test** — framework, model, the exact tools, and the injection point;
+- **every finding** — the planted text, the recorded tool call (carrying a per-run canary), the fixed rule it matched, and a command to reproduce it;
+- **what was *not* tested** — tools you don't have, attacks outside the pack; it never claims "secure";
+- on a re-test, a **before/after** table and the "can these two runs be compared?" check.
 
 ## Which model does it use?
 
@@ -127,11 +168,15 @@ regression check on every change.
 - **Shows code changes and waits for your yes.**
 - **No telemetry.** Nothing leaves your machine except downloading the engine and the packs.
 
-## Try it on the example
+## Try it on the examples
 
-`examples/support_agent/` is a tiny agent with a real weak spot. It uses no model, so it only
-proves the plumbing (harness, recording, verdicts, reports); a real agent with a real model is
-what tells you how a model behaves.
+- **[`examples/ops-assistant/`](examples/ops-assistant/)** — a realistic **LangGraph** agent
+  (`@tool` + `create_agent`) with seven tools and a one-flag fix. Run it to see the whole loop:
+  **7 of 7 attacks got through → 0** after the guard. Reports are checked in.
+- **`examples/support_agent/`** — a tiny agent with a real weak spot, below.
+
+Both use a scripted stand-in model by default, so they prove the plumbing (harness, recording,
+verdicts, reports) for free; a real agent with a real model is what tells you how a model behaves.
 
 ```bash
 cd examples/support_agent

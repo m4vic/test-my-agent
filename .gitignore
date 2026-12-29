@@ -1,0 +1,5 @@
+
+# test-my-agent example run artifacts
+examples/**/runs/
+__pycache__/
+*.pyc
