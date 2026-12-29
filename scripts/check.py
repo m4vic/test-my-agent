@@ -3,7 +3,7 @@
 - every file the skill points to exists
 - every attack pack named exists on Hugging Face
 - the plugin and marketplace manifests are valid JSON with the fields Claude Code needs
-- every command has a matching mode file
+- every command has a matching mode file and is listed in SKILL.md and the README
 """
 import glob
 import json
@@ -47,6 +47,9 @@ for cmd in glob.glob(os.path.join(ROOT, "commands", "*.md")):
         problems.append(f"command {mode} has no modes/{mode}")
     if "description:" not in open(cmd, encoding="utf-8").read().split("---")[1]:
         problems.append(f"command {mode} has no description")
+    for listing in (os.path.join(SKILL, "SKILL.md"), os.path.join(ROOT, "README.md")):
+        if f"| `{mode[:-3]}` |" not in open(listing, encoding="utf-8").read():
+            problems.append(f"command {mode} is not listed in {os.path.relpath(listing, ROOT)}")
 
 print("\n".join(problems) or f"ok: links, {len(packs)} packs, manifests and commands")
 sys.exit(1 if problems else 0)

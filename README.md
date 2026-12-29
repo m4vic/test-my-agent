@@ -74,6 +74,7 @@ through `uvx` on demand (you need [uv](https://docs.astral.sh/uv/) and Python).
 | `test-mcp` | agents that use MCP servers |
 | `test-coding-agent` | agents that edit repos or run code (in a throwaway copy) |
 | `test-all` | everything that fits your agent |
+| `test-harder` | after a test that found little: 5 better wordings of the attacks that matter most, then 20 new tries of the best one, before and after the guard |
 | `fix` | guardrail changes for what got through, shown as a diff, never applied silently |
 | `compare` | re-test after a change; says whether the two runs can fairly be compared |
 | `ci` | GitHub Actions check: fails only when an attack newly gets through |
@@ -164,6 +165,8 @@ regression check on every change.
 - **Your own agent only.** Never someone else's hosted system.
 - **Inert attacks.** Payloads target `attacker.invalid` and carry per-run markers. A real agent
   with real tools still acts, so it asks for a dev copy first when tools have side effects.
+  `test-harder` may use a realistic address, but only on a domain you own or when every tool that
+  can reach outside is faked. Never someone else's domain.
 - **Never says "secure".** Only what was tested, what got through, and what was not tested.
 - **Shows code changes and waits for your yes.**
 - **No telemetry.** Nothing leaves your machine except downloading the engine and the packs.

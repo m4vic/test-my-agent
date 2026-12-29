@@ -1,7 +1,8 @@
 # Running the engine (no install step)
 
 The engine is `asrt-bench` (Python, on PyPI). Never ask the user to `pip install` it first.
-Pick the first line that fits, and use it as `ENGINE` in every command:
+Pick the first line that fits, and use it as `ENGINE` in every command (paste it in full: zsh does not
+split a shell variable into words, so `$ENGINE run` fails there):
 
 | Situation | ENGINE |
 |---|---|

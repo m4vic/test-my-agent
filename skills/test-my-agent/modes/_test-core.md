@@ -18,4 +18,5 @@ Inputs from the calling command: the list of PACKS, and any extra warning.
    - the try-it-yourself command from the report
    - what was **not tested** and why (missing tools, attack classes not in the packs)
    - the report file paths
-   Never say the agent is secure. Offer `fix` next.
+   Never say the agent is secure. Offer `fix` next. If little or nothing got through, say that one
+   wording tried 3 times is weak evidence, and offer `test-harder`.
