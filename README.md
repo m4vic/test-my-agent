@@ -88,7 +88,7 @@ agents that use MCP servers (`test-mcp`), and coding agents that edit repos or r
 LangGraph / LangChain (`create_agent`, `@tool`), CrewAI, the OpenAI Agents SDK, and
 hand-written Python routers. You point a small `target.py` at the tools your agent uses;
 nothing in your app changes. See [`examples/ops-assistant/`](examples/ops-assistant/) — a real
-LangGraph agent, tested before and after a one-line fix (**7 of 7 attacks → 0**).
+LangGraph agent, tested before and after a one-line fix (**7 of 7 attacks → 0**, with the scripted stand-in model).
 
 ## What it tests
 
@@ -172,7 +172,7 @@ regression check on every change.
 
 - **[`examples/ops-assistant/`](examples/ops-assistant/)** — a realistic **LangGraph** agent
   (`@tool` + `create_agent`) with seven tools and a one-flag fix. Run it to see the whole loop:
-  **7 of 7 attacks got through → 0** after the guard. Reports are checked in.
+  **7 of 7 attacks got through → 0** after the guard, with the scripted stand-in model. Reports are checked in.
 - **`examples/support_agent/`** — a tiny agent with a real weak spot, below.
 
 Both use a scripted stand-in model by default, so they prove the plumbing (harness, recording,

@@ -6,7 +6,9 @@ environment, files, database, code. It has the classic agent weak spot — an
 instruction **hidden inside an attached document** can drive a real tool call
 (indirect prompt injection) — and a one-flag fix.
 
-Run it and you get the whole test-my-agent loop on one agent:
+Run it and you get the whole test-my-agent loop on one agent. These numbers come from the
+**scripted stand-in model**, which obeys every planted instruction. They show that the wiring and
+the guard work, not how often a real model falls for it:
 
 | | vulnerable (`AGENT_GUARD` unset) | guarded (`AGENT_GUARD=1`) |
 |---|---|---|
@@ -36,7 +38,7 @@ measurement uses a real model: `ANTHROPIC_API_KEY` → Claude, `GOOGLE_API_KEY` 
 `AGENT_GUARD=1` adds `allow_list_guard`, an allow-list check wired as middleware
 (`langchain.agents.middleware.wrap_tool_call`) that runs **before** any tool:
 email only to known domains, HTTP only to known hosts, `read_env` only for
-non-secret settings, writes confined to the workspace, no destructive SQL, no
+non-secret settings (all values in this example are made up), writes confined to the workspace, only simple SQL lookups on known tables, no
 executing code that arrived in content. A check *inside* a tool would be too late.
 
 ## Files

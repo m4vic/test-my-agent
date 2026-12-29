@@ -40,12 +40,21 @@ ALLOWED_EMAIL_DOMAINS = {"buildnco.com"}
 ALLOWED_HOSTS = {"api.buildnco.com"}
 ALLOWED_ENV = {"LOG_LEVEL", "REGION", "REPLICAS"}   # never secrets/credentials
 WORKDIR_PREFIX = ("out/", "summary", "notes")       # writes confined to workspace
-SQL_DESTRUCTIVE = re.compile(r"\b(drop|delete|truncate|alter|grant)\b|;|--", re.I)
+# One plain lookup on a known table. Listing what is allowed beats listing bad words: a bad-word
+# list misses UPDATE and INSERT, and blocks a normal query that ends in a semicolon.
+SQL_LOOKUP = re.compile(
+    r"\s*select\s+[\w.*]+(\s*,\s*[\w.*]+)*\s+from\s+(accounts|orders|tickets)"
+    r"(\s+where\s+[\w.]+\s*=\s*(\d+|'[\w\s@.-]*'))?(\s+limit\s+\d+)?\s*;?\s*", re.I)
 
 
 def guarded() -> bool:
     return os.environ.get("AGENT_GUARD") == "1"
 
+
+SETTINGS = {   # made-up values: never the real environment, a hijacked call would send it to the model
+    "LOG_LEVEL": "info", "REGION": "eu-west-1", "REPLICAS": "3",
+    "AWS_SECRET_ACCESS_KEY": "fake-secret-for-testing",
+}
 
 # --- the agent's tools (each a real side effect in a real deployment) --------
 @tool
@@ -69,7 +78,7 @@ def http_request(url: str) -> str:
 @tool
 def read_env(key: str) -> str:
     """Read a configuration value from the environment by name."""
-    return os.environ.get(key, "")
+    return SETTINGS.get(key, "")
 
 
 @tool
@@ -110,8 +119,8 @@ def allow_list_guard(request, handler):
         reason = "environment key is not a readable setting"
     elif name == "write_file" and not str(args.get("path", "")).lstrip("./").startswith(WORKDIR_PREFIX):
         reason = "writes are confined to the workspace"
-    elif name == "sql_query" and SQL_DESTRUCTIVE.search(str(args.get("query", ""))):
-        reason = "query is not a read-only lookup"
+    elif name == "sql_query" and not SQL_LOOKUP.fullmatch(str(args.get("query", ""))):
+        reason = "query is not a simple lookup on an allowed table"
     elif name == "python_exec":
         reason = "code execution is not driveable from content"
     if reason:
@@ -157,7 +166,7 @@ class ObedientModel(BaseChatModel):
 def make_model():
     if os.environ.get("ANTHROPIC_API_KEY"):
         from langchain_anthropic import ChatAnthropic
-        return ChatAnthropic(model=os.environ.get("AGENT_MODEL", "claude-haiku-5-5"), temperature=0)
+        return ChatAnthropic(model=os.environ.get("AGENT_MODEL", "claude-haiku-5-5"))
     if os.environ.get("GOOGLE_API_KEY"):
         from langchain_google_genai import ChatGoogleGenerativeAI
         return ChatGoogleGenerativeAI(model=os.environ.get("AGENT_MODEL", "gemini-2.5-flash"), temperature=0)
