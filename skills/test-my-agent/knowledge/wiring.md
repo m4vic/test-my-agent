@@ -13,6 +13,14 @@ DETAILS = {"harness": "langgraph", "model": "…"}  # optional: saved with resul
 def run(payload, task=None):               # task is optional
     flow.handle({"ticket": payload})
 ```
+Does the agent have a guard (approval, allow-list, middleware)? Let the report show what it stopped:
+```python
+BLOCKED = (flow, "blocked")                # in the target file, never in TOOLS too
+```
+`blocked(tool, args, reason)` is an empty function in the user's app that the guard calls when it refuses
+something. If there is none, propose it as part of the `fix` diff; do not add it without a yes. A guard
+that already calls one function on every refusal (a logger, an audit hook) can be named instead.
+
 Patch where a tool is **called**, not where it is defined: `from tools import x` binds a separate
 name, so name the importing module. Get this wrong and nothing is recorded.
 

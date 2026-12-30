@@ -8,4 +8,6 @@
    middleware, approval, guardrails, the router). A check inside the tool body is too late.
    Find the exact place in the user's code (the tool function or the dispatcher) and show the
    change as a diff. **Do not edit until the user says yes.**
+   In the same diff, have the guard call an empty `blocked(tool, args, reason)` when it refuses, and
+   add `BLOCKED` to `.asrt/target.py` (`knowledge/wiring.md`), so the next report shows what it stopped.
 4. After they apply it, offer `compare`.

@@ -11,5 +11,5 @@
    secret, and every pull request costs model calls (packs x attacks x repeats). Say the
    rough number of calls. Suggest `--repeat 1` and the per-tool packs only, for CI.
 4. Explain: the job fails (exit 3) only when an attack that was defended in the baseline gets
-   through. Old known problems do not block. The markdown report is attached to every run.
+   through, or a harmless check that passed there does not pass now. Old known problems do not block. The markdown report is attached to every run.
 5. Show the file. Do not commit or push unless the user asks.

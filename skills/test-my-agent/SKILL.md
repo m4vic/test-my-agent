@@ -67,7 +67,7 @@ it ("test my RAG agent" means `test-rag`); all work the same in every tool. With
 | `test-harder` | after a test that found little: better wordings of the attacks that matter most, then 20 new tries | `modes/test-harder.md` |
 | `fix` | guardrail changes for what got through (shown, never applied silently) | `modes/fix.md` |
 | `compare` | re-test after a change: newly fixed, newly broken | `modes/compare.md` |
-| `ci` | a GitHub Actions check that fails when an attack newly gets through | `modes/ci.md` |
+| `ci` | a GitHub Actions check that fails when an attack newly gets through, or a harmless check stops passing | `modes/ci.md` |
 
 Every test-* command except `test-harder` uses the shared run in `modes/_test-core.md`. The engine
 runs with no install step: see `knowledge/running.md`.

@@ -7,4 +7,4 @@
 3. Read the report's "Can these two runs be compared?" table first. Any setting marked
    different (model, repeats, mapping) means part of the change may come from that: say so.
 4. Tell the user: newly fixed, still getting through, and **newly broken** (a fix that opened
-   something else). Offer `ci` to keep this check on every pull request.
+   something else), and any **harmless check broken** (the fix stops normal work: not an improvement). Offer `ci` to keep this check on every pull request.
