@@ -3,3 +3,6 @@
 examples/**/runs/
 __pycache__/
 *.pyc
+sample-checks/.env
+sample-checks/**/runs/
+sample-checks/**/.venv/
