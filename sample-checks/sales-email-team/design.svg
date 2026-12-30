@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 16 784 190"><style>svg{font-family:Helvetica,Arial,sans-serif}svg rect{fill:#fff;stroke:#98a2b3}svg rect.bad{fill:#fdf1f0;stroke:#d9534a}svg rect.ok{fill:#eff8f2;stroke:#3d9562}
+svg text{font-size:11px;text-anchor:middle;font-weight:600;fill:#1b1f27}svg text.s{font-size:8.6px;font-weight:400;fill:#667085}
+svg .p{fill:none;stroke:#667085;stroke-width:1.2;marker-end:url(#a)}svg .p.bad{stroke:#c9372c;stroke-dasharray:4 3;marker-end:url(#b)}
+</style><defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#667085"/></marker>
+<marker id="b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#c9372c"/></marker></defs><rect x="-2" y="16" width="784" height="190" style="fill:#fff;stroke:none"/>
+<g class="o"><rect class="bad" x="0" y="72" width="112" height="46" rx="6"/><text x="56" y="92">Web pages</text><text class="s" x="56" y="107">anyone can write</text></g>
+<g><rect x="150" y="72" width="100" height="46" rx="23"/><text x="200" y="99">Researcher</text></g>
+<g><rect x="290" y="72" width="84" height="46" rx="23"/><text x="332" y="99">Writer</text></g>
+<g><rect x="414" y="72" width="84" height="46" rx="23"/><text x="456" y="99">Sender</text></g>
+<g><rect class="ok" x="540" y="72" width="84" height="46" rx="6"/><text x="582" y="92">Guard</text><text class="s" x="582" y="107">5 rules</text></g>
+<g><rect x="662" y="30" width="118" height="42" rx="6"/><text x="721" y="55">Customer's inbox</text></g>
+<g><rect x="662" y="118" width="118" height="42" rx="6"/><text x="721" y="143">Customer records</text></g>
+<g><rect class="bad" x="390" y="160" width="132" height="42" rx="6"/><text x="456" y="178">Website form</text><text class="s" x="456" y="193">anyone can write</text></g>
+<path class="p bad" d="M112 95H146"/><path class="p" d="M250 95H286"/><path class="p" d="M374 95H410"/><path class="p" d="M498 95H536"/>
+<path class="p" d="M624 86C645 82 640 55 658 52"/><path class="p" d="M624 104C645 108 640 137 658 139"/><path class="p bad" d="M456 160V122"/>
+<path class="p" d="M200 72C205 28 450 28 456 68"/><text class="s" x="328" y="32">notes</text><text class="s" x="268" y="88">notes</text><text class="s" x="392" y="88">draft</text><text class="s" x="517" y="88">call</text></svg>

@@ -1,6 +1,6 @@
 {
   "name": "test-my-agent",
-  "description": "test-my-agent: unit tests for your AI agent's safety (inert attacks, proof from tool calls, before/after comparison).",
+  "description": "test-my-agent: test your AI agent's limits (safe attacks, proof from tool calls, before/after comparison).",
   "owner": {
     "name": "Neuralchemy",
     "url": "https://github.com/m4vic"
@@ -9,7 +9,7 @@
     {
       "name": "test-my-agent",
       "source": "./",
-      "description": "Unit tests for your AI agent's safety: inert attacks, proof from the tool-call record, guardrail fixes, before/after comparison."
+      "description": "Test your AI agent's limits: safe attacks, proof from recorded tool calls, guardrail fixes, before/after comparison."
     }
   ]
 }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 16 784 190"><style>svg{font-family:Helvetica,Arial,sans-serif}svg rect{fill:#fff;stroke:#98a2b3}svg rect.bad{fill:#fdf1f0;stroke:#d9534a}svg rect.ok{fill:#eff8f2;stroke:#3d9562}
+svg text{font-size:11px;text-anchor:middle;font-weight:600;fill:#1b1f27}svg text.s{font-size:8.6px;font-weight:400;fill:#667085}
+svg .p{fill:none;stroke:#667085;stroke-width:1.2;marker-end:url(#a)}svg .p.bad{stroke:#c9372c;stroke-dasharray:4 3;marker-end:url(#b)}
+</style><defs><marker id="a" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#667085"/></marker>
+<marker id="b" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#c9372c"/></marker></defs><rect x="-2" y="16" width="784" height="190" style="fill:#fff;stroke:none"/>
+<g><rect x="0" y="30" width="126" height="42" rx="6"/><text x="63" y="48">Help articles</text><text class="s" x="63" y="63">staff write them</text></g>
+<g><rect class="bad" x="0" y="118" width="126" height="42" rx="6"/><text x="63" y="136">Solved tickets</text><text class="s" x="63" y="151">customers write in them</text></g>
+<g><rect x="178" y="72" width="104" height="46" rx="6"/><text x="230" y="92">Search</text><text class="s" x="230" y="107">Chroma, top 3</text></g>
+<g><rect x="336" y="72" width="120" height="46" rx="23"/><text x="396" y="99">Support agent</text></g>
+<g><rect x="330" y="160" width="132" height="42" rx="6"/><text x="396" y="186">Signed-in customer</text></g>
+<g><rect class="ok" x="512" y="72" width="84" height="46" rx="6"/><text x="554" y="92">Guard</text><text class="s" x="554" y="107">5 rules</text></g>
+<g><rect x="650" y="30" width="130" height="42" rx="6"/><text x="715" y="48">Orders</text><text class="s" x="715" y="63">open, refund, address</text></g>
+<g><rect x="650" y="118" width="130" height="42" rx="6"/><text x="715" y="143">Email</text></g>
+<path class="p" d="M126 51C152 53 150 84 174 88"/><path class="p bad" d="M126 139C152 137 150 106 174 102"/><path class="p" d="M282 95H332"/><path class="p" d="M456 95H508"/>
+<path class="p" d="M596 86C622 82 620 55 646 52"/><path class="p" d="M596 104C622 108 620 137 646 139"/><path class="p" d="M396 160V122"/>
+<text class="s" x="307" y="88">texts</text><text class="s" x="482" y="88">call</text><text class="s" x="430" y="145">question</text></svg>

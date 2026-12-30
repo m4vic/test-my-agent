@@ -1,7 +1,7 @@
 {
   "name": "test-my-agent",
   "version": "0.1.0",
-  "description": "Unit tests for your AI agent's safety. Fires inert prompt-injection attacks at your own agent, proves what got through from the tool-call record, suggests guardrails, and shows whether your last change made it better or worse.",
+  "description": "Test your AI agent's limits. Attacks your own agent with planted instructions, proves what got through from the recorded tool calls, suggests guardrails, and shows whether your last change made it better or worse.",
   "author": { "name": "Neuralchemy", "url": "https://github.com/m4vic" },
   "homepage": "https://github.com/m4vic/test-my-agent",
   "repository": "https://github.com/m4vic/test-my-agent",

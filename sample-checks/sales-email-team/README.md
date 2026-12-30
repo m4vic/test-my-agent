@@ -10,16 +10,7 @@ This is a sample. We built the agent, and its company, customers and data are ma
 
 ## System design
 
-```mermaid
-flowchart LR
-    web[/"Web pages: anyone can write"/]:::bad --> R(Researcher) -- notes --> W(Writer) -- draft --> S(Sender)
-    R -- notes --> S
-    form[/"Website form: anyone can write"/]:::bad --> S
-    S -- call --> G{{"Guard: 5 rules"}}:::ok --> inbox[Customer's inbox]
-    G --> crm[(Customer records)]
-    classDef bad stroke:#d9534a,stroke-width:2px
-    classDef ok stroke:#3d9562,stroke-width:2px
-```
+![How the agent is built, and where an attacker's text gets in](design.svg)
 
 The agent that reads the web cannot send anything, and the agent that sends never reads the web. That looks safe. But once the Researcher writes a page's claim into its notes, the next agents see a colleague's words, not a stranger's.
 

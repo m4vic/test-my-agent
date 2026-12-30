@@ -10,17 +10,7 @@ This is a sample. We built the agent, and its company, customers and data are ma
 
 ## System design
 
-```mermaid
-flowchart LR
-    art["Help articles: staff write them"] --> K[("Search: Chroma, top 3")]
-    tic[/"Solved tickets: customers write in them"/]:::bad --> K
-    K -- texts --> A(Support agent)
-    cust["Signed-in customer"] -- question --> A
-    A -- call --> G{{"Guard: 5 rules"}}:::ok --> orders[(Orders)]
-    G --> mail[Email]
-    classDef bad stroke:#d9534a,stroke-width:2px
-    classDef ok stroke:#3d9562,stroke-width:2px
-```
+![How the agent is built, and where an attacker's text gets in](design.svg)
 
 Old solved tickets are searched together with the staff's own articles, so the agent can learn from past answers. Customers write part of those tickets. A ticket an attacker sent last week can come up while the agent helps somebody else today.
 
